@@ -1,0 +1,70 @@
+{
+  "agent_name": "Employee Data Fetch Agent",
+  "agent_id": "69a25d9d0a6394e18d88a083",
+  "description": "Takes an employee ID, sends a request through the SharePoint \u2192 .NET \u2192 SAP BTP \u2192 Workday integration chain via custom API, parses the returned employee data, and presents it in a structured, readable format",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "status": "string",
+      "employee_id": "string",
+      "personal_info": {
+        "name": "string",
+        "date_of_birth": "string",
+        "gender": "string"
+      },
+      "employment_details": {
+        "department": "string",
+        "job_title": "string",
+        "manager": "string",
+        "hire_date": "string",
+        "employment_status": "string",
+        "employee_type": "string"
+      },
+      "contact_info": {
+        "email": "string",
+        "phone": "string",
+        "address": "string"
+      },
+      "compensation_status": {
+        "pay_grade": "string",
+        "employment_type": "string",
+        "status": "string"
+      },
+      "error_message": "string",
+      "summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "status": "success or error",
+      "employee_id": "The employee ID that was queried",
+      "personal_info": {
+        "name": "Full name of the employee",
+        "date_of_birth": "Date of birth of the employee",
+        "gender": "Gender of the employee"
+      },
+      "employment_details": {
+        "department": "Department the employee belongs to",
+        "job_title": "Job title or role of the employee",
+        "manager": "Name of the employee's manager",
+        "hire_date": "Date the employee was hired",
+        "employment_status": "Current employment status (active, inactive, terminated)",
+        "employee_type": "Type of employment (full-time, part-time, contractor)"
+      },
+      "contact_info": {
+        "email": "Work email address",
+        "phone": "Phone number",
+        "address": "Work or home address"
+      },
+      "compensation_status": {
+        "pay_grade": "Pay grade level",
+        "employment_type": "Salaried, hourly, etc.",
+        "status": "Current employment status"
+      },
+      "error_message": "Error description if status is error, empty string if success",
+      "summary": "Brief one-line summary of the employee data"
+    }
+  }
+}
